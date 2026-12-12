@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+if [ -z "$1" ] || [ ! -d "$1" ]; then        #-z "$1" checks if $1 is empty
+  echo "Usage: log-archive <log-directory>"  #! -d "$1" checks if $1 is not an existing directory (! means "not", -d means "directory").
+  exit 1
+fi
+
+mkdir -p log-archive-lab/archives
+timestamp=$(date +%Y%m%d_%H%M%S)
+archive_name="logs_archive_${timestamp}.tar.gz"
+archive_path="log-archive-lab/archives/${archive_name}"
+
+tar -czf "$archive_path" -C "$1" .
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Created $archive_path from $1" >> log-archive-lab/archive_history.log
+echo "Archived $1 to $archive_path"
